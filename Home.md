@@ -33,11 +33,11 @@ Assuming the new patch is HEAD, run `git show HEAD | git patch-id --stable` and 
 
 1. Get a new squashed diff for the patch, as a file.  (For example, 1234.diff.)
 
-1. Check out the branch you want to apply the patch to.  (For example, v7.5.3-pelican.)
+1. Check out the branch you want to apply the patch to.  (For example, v5.7.3-pelican.)
 
-1. Make a backup branch.  (For example, v7.5.3-pelican.bak).  Push it.
+1. Make a backup branch.  (For example, v5.7.3-pelican.bak).  Push it.
 
-1. Take a deep breath, do an interactive rebase on the tag the branch is based on (For example, `git rebase -i v7.5.3`).
+1. Take a deep breath, do an interactive rebase on the tag the branch is based on (For example, `git rebase -i v5.7.3`).
 
 1. Find the commit you want to change in the list and change "pick" to "edit". Save.
 
@@ -61,7 +61,7 @@ If there are any merge conflicts
 
 1. Run `git show HEAD | git patch-id --stable` and add that as a comment to the GitHub issue for the commit you just fixed. (Hopefully it has the issue number in the subject!)
 
-If you mess up, do `git rebase --abort` and try again.  If your repo is still in a bad state, follow that up with `git reset --hard v7.5.3-pelican.bak`.
+If you mess up, do `git rebase --abort` and try again.  If your repo is still in a bad state, follow that up with `git reset --hard v5.7.3-pelican.bak`.
 
 1. If you're good with the results, do a force push.
 
@@ -72,11 +72,11 @@ If you mess up, do `git rebase --abort` and try again.  If your repo is still in
 
 ## Workflow for packages (OSG SW team)
 
-If the version to apply the patches to is, for example, v7.5.3:
+If the version to apply the patches to is, for example, v5.7.3:
 
 1. `git clone -o upstream https://github.com/xrootd/xrootd && cd xrootd`
 1. `git remote add -f pelican https://github.com/PelicanPlatform/xrootd`
-1. `git format-patch v7.5.3..pelican/v7.5.3-pelican`
+1. `git format-patch v5.7.3..pelican/v5.7.3-pelican`
 1.
 Add the short git patch-id to the filename:
 ```
