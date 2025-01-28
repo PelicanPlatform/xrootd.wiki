@@ -6,7 +6,9 @@ This repo is for organizing patches that get applied to OSG builds of XRootD RPM
 
 ### New XRootD release
 
-1. Create a branch named after the tag with "-pelican" appended.  For example, the branch for patches applied to "v5.7.2" is "v5.7.2-pelican".
+1. Create a branch based on the new tag, named after the tag with "-pelican" appended.  For example, the branch for patches applied to "v5.7.3" should be "v5.7.3-pelican".
+
+1. Cherry-pick all the patches that were applied to the previous branch.  If Git reports that the cherry-pick is empty (meaning the patch is already applied), resolve the corresponding issue.
 
 1. Change the default branch of the repo to the newly created branch.
 
