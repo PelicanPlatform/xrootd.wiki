@@ -81,9 +81,11 @@ Add the short git patch-id to the filename:
 for it in *.patch; do
 	it_base=${it%.patch}
 	hash=$(< "$it" git patch-id --stable | cut -b -7)
-	[[ $hash ]] && mv "$it" "${it_base}.${hash}.patch"
+	[[ $hash ]] && mv "$it" "${it_base}~${hash}.patch"
 done
 ```
+
+(The hash created by git patch-id is based on the contents of the patch, not the commit as a whole (so it excludes the commit message from the hash calculation for example).  If a rebase had no effect on a patch, its patch-id will be the same.)
 
 1. Move all the created patch files to the xrootd/osg/ dir in the OSG SW branch you're building for (e.g. 24-main)
 
