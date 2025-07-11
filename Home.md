@@ -10,7 +10,9 @@ This repo is for organizing patches that get applied to OSG builds of XRootD RPM
 
 * Add the `merged-upstream` label if the upstream PR has been merged into their `master` branch.  If it is marked for a specific milestone upstream, add that milestone to the issue.
 
-* Add the `osg-built` label if a Koji build containing the patch has been made.
+* Add the `osg-built` label if a Koji build containing the patch has been made (unless that build doesn't work, see below):
+
+* Add the `osg-not-built` label if a Koji build has been attempted and failed (or hasn't passed testing) -- basically if a patch needs a fix
 
 * Add the `osg-shipped` label if a Koji build containing the patch has been pushed to the OSG release repos.
 
@@ -29,7 +31,6 @@ This repo is for organizing patches that get applied to OSG builds of XRootD RPM
 ### Adding a new patch
 
 1. Create a GitHub issue for the patch; include a link to the upstream PR (if available) for the patch.
-Apply the "osg-not-built" label to the new issue.
 
 1. Squash the patch into a single commit; apply it to the branch we want to apply the patch to.
 Tip: If you add ".diff" to the end of a PR URL, you will get a squashed diff of the PR.  (It won't have a commit message though.)
@@ -79,8 +80,6 @@ If you mess up, do `git rebase --abort` and try again.  If your repo is still in
 
 1. If you're good with the results, do a force push.
 
-1. Update the issue for the patch to remove the "osg-built" label (if present) and add the "osg-not-built" label.
-
 1. Let the OSG Software Team know about the updates.
 
 
@@ -115,4 +114,3 @@ done
 
 1. Commit, do a real build.
 
-1. If you're good with the results, go to the issue for each patch, remove "osg-not-built" (if present) and add "osg-built".
