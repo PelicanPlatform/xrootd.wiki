@@ -2,6 +2,20 @@
 
 This repo is for organizing patches that get applied to OSG builds of XRootD RPMs. (It is not meant to be a fork of XRootD.)  This gives us a workflow for managing patch updates and ordering.
 
+## Issue conventions (for issues related to patches)
+
+* The description of an issue should include a link to the upstream (xrootd/xrootd) issue or PR, if there is one (and hopefully there is one).
+
+* Add the `long-term` label if the corresponding upstream issue/PR has been rejected, is not planned to be created, or there is some other reason why the patch will continue to be in this repo for an indeterminate amount of time.
+
+* Add the `merged-upstream` label if the upstream PR has been merged into their `master` branch.  If it is marked for a specific milestone upstream, add that milestone to the issue.
+
+* Add the `osg-built` label if a Koji build containing the patch has been made.
+
+* Add the `osg-shipped` label if a Koji build containing the patch has been pushed to the OSG release repos.
+
+* Close the issue when the patch is dropped from the most recent branch.
+
 ## Workflow for developers (Pelican team)
 
 ### New XRootD release
