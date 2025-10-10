@@ -106,13 +106,15 @@ done
 
 1. Move all the created patch files to the xrootd/osg/ dir in the OSG SW branch you're building for (e.g. 24-main)
 
-1. If any are new, `svn add` them and also add them as `PatchN` files.
+1. If any are new, `svn add` them. and also add them as `PatchN` files.
 
 1. Remove old ones with `svn rm`.
 
-1. Go to the %prep section and adjust the %autopatch lines if necessary.
+1. In the spec file, edit the `PatchN` lines to add new patches, remove old patches, rename modified patches.
 
-1. Bump the release, add a changelog entry, do a scratch build.
+1. Go to the %prep section and adjust the %autopatch lines if necessary (usually not, unless some of the patches are conditionally applied).
+
+1. Bump the release, add a %changelog entry, do a scratch build.
 
 1. Commit, do a real build.
 
