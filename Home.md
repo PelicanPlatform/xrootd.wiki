@@ -8,7 +8,7 @@ This repo is for organizing patches that get applied to OSG builds of XRootD RPM
 
 * Add the `long-term` label if the corresponding upstream issue/PR has been rejected, is not planned to be created, or there is some other reason why the patch will continue to be in this repo for an indeterminate amount of time.
 
-* Add the `merged-upstream` label if the upstream PR has been merged into their `master` branch.  If it is marked for a specific milestone upstream, add that milestone to the issue.
+* Add the `merged-upstream` label if the upstream PR has been merged into their `master` branch.  If it is marked for a specific milestone upstream, also add that milestone to the issue.
 
 * Add the `osg-built` label if a Koji build containing the patch has been made (unless that build doesn't work, see below):
 
