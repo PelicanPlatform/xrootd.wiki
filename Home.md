@@ -28,7 +28,7 @@ This repo is for organizing patches that get applied to OSG builds of XRootD RPM
 
 1. Cherry-pick all the patches that were applied to the previous branch.  If Git reports that the cherry-pick is empty (meaning the patch is already applied), resolve the corresponding issue.
 
-1. Change the default branch of the repo to the newly created branch.
+1. (Optional, requires repo admin privileges) Change the default branch of the repo to the newly created branch.
 
 ### Adding a new patch
 
