@@ -22,6 +22,8 @@ This repo is for organizing patches that get applied to OSG builds of XRootD RPM
 
 ### New XRootD release
 
+1. Pull the new tag from the upstream XRootD repository (https://github.com/xrootd/xrootd)
+
 1. Create a branch based on the new tag, named after the tag with "-pelican" appended.  For example, the branch for patches applied to "v5.7.3" should be "v5.7.3-pelican".
 
 1. Push the tags to this repo if necessary (`git push --tags pelican` if you named this remote `pelican`)
