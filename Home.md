@@ -91,10 +91,11 @@ If you mess up, do `git rebase --abort` and try again.  If your repo is still in
 
 If the version to apply the patches to is, for example, v5.7.3:
 
+1. `diffopts=(-c diff.context=5 -c diff.indentHeuristic=true -c diff.interHunkContext=3 -c diff.algorithm=default)`
 1. `git clone -o upstream https://github.com/xrootd/xrootd && cd xrootd`
 1. `git remote add -f pelican https://github.com/PelicanPlatform/xrootd`
-1. `git format-patch v5.7.3..pelican/v5.7.3-pelican`
-1.
+1. `git "${diffopts[@]}" format-patch v5.7.3..pelican/v5.7.3-pelican`
+
 Add the short git patch-id to the filename:
 ```
 for it in *.patch; do
