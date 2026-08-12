@@ -101,11 +101,11 @@ done
 
 (The hash created by git patch-id is based on the contents of the patch, not the commit as a whole (so it excludes the commit message from the hash calculation for example).  If a rebase had no effect on a patch, its patch-id will be the same.)
 
-1. Move all the created patch files to the xrootd/osg/ dir in the OSG SW branch you're building for (e.g. 24-main)
+1. Move all the created patch files to the xrootd/osg/ dir in the OSG SW subtree you're building for (e.g. 25-main)
 
-1. If any are new, `svn add` them. and also add them as `PatchN` files.
+1. If any are new, `git add` them. and also add them as `PatchN` files.
 
-1. Remove old ones with `svn rm`.
+1. Remove old ones with `git rm`.
 
 1. In the spec file, edit the `PatchN` lines to add new patches, remove old patches, rename modified patches.
 
