@@ -43,8 +43,6 @@ Prefix the subject of the patch (i.e., the first line of the commit message), wi
 
 Do a direct push, don't make a PR.
 
-Assuming the new patch is HEAD, run `git show HEAD | git patch-id --stable` and add a comment in the GitHub issue with the output.
-
 1. Let the OSG Software Team know about the new patch.
 
 
@@ -68,8 +66,6 @@ When the rebase gets to that commit:
 
 1. `git commit --amend -a` to change the current commit to have the new changes instead.
 
-1. Run `git show HEAD | git patch-id --stable` and add that as a comment to the GitHub issue. Tip: Put it in a text editor first in case you need to make multiple attempts at the interactive rebase. 
-
 1. `git rebase --continue` to keep going with the rest of the commits.
 
 If there are any merge conflicts
@@ -77,8 +73,6 @@ If there are any merge conflicts
 1. Fix the conflicts using `git mergetool`
 
 1. Do `git commit --amend -a`
-
-1. Run `git show HEAD | git patch-id --stable` and add that as a comment to the GitHub issue for the commit you just fixed. (Hopefully it has the issue number in the subject!)
 
 If you mess up, do `git rebase --abort` and try again.  If your repo is still in a bad state, follow that up with `git reset --hard v5.7.3-pelican.bak`.
 
@@ -91,7 +85,7 @@ If you mess up, do `git rebase --abort` and try again.  If your repo is still in
 
 If the version to apply the patches to is, for example, v5.7.3:
 
-1. `diffopts=(-c diff.context=5 -c diff.indentHeuristic=true -c diff.interHunkContext=3 -c diff.algorithm=default)`
+1. `diffopts=(-c diff.context=3 -c diff.indentHeuristic=true -c diff.interHunkContext=0 -c diff.algorithm=default)` (in case you changed any of these in your `.gitconfig`)
 1. `git clone -o upstream https://github.com/xrootd/xrootd && cd xrootd`
 1. `git remote add -f pelican https://github.com/PelicanPlatform/xrootd`
 1. `git "${diffopts[@]}" format-patch v5.7.3..pelican/v5.7.3-pelican`
