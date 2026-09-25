@@ -113,5 +113,5 @@ done
 
 1. Bump the release, add a %changelog entry, do a scratch build.
 
-1. Commit, do a real build.
+1. Commit, push, do a real build.
 
